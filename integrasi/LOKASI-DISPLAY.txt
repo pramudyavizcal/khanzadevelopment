@@ -1,0 +1,8 @@
+﻿Lokasi source website aktif: C:/xampp/htdocs/displayloket
+URL lokal: http://localhost/displayloket/
+Salinan persiapan integrasi/displayloket sudah dihapus setelah pemasangan dan verifikasi hash.
+Folder integrasi/tests hanya berisi pengujian, bukan website.
+Tes web: node --test integrasi/tests/queue-audio.test.cjs
+Backup file website sebelum perubahan: build/antrian-backup/
+Aktifkan suara dengan tombol Aktifkan Suara Panggilan pada browser display.
+Suara asli melalui speaker browser belum diverifikasi dari sesi alat.

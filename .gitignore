@@ -1,0 +1,6 @@
+/distverifsoap/
+/.vscode/
+*.jar
+*.pdf
+/build/
+/dist/
