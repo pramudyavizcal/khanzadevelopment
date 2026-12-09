@@ -184,6 +184,8 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
         nmsat = new widget.TextBox();
         label14 = new widget.Label();
         Status = new widget.ComboBox();
+        label19 = new widget.Label();
+        LTotalNota = new widget.Label();
         panelisi1 = new widget.panelisi();
         label10 = new widget.Label();
         TCari = new widget.TextBox();
@@ -478,6 +480,19 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
         Status.setPreferredSize(new java.awt.Dimension(40, 23));
         panelisi4.add(Status);
         Status.setBounds(58, 10, 120, 23);
+
+        label19.setText("Total Nota :");
+        label19.setName("label19"); // NOI18N
+        label19.setPreferredSize(new java.awt.Dimension(75, 23));
+        panelisi4.add(label19);
+        label19.setBounds(810, 10, 75, 23);
+
+        LTotalNota.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        LTotalNota.setText("0");
+        LTotalNota.setName("LTotalNota"); // NOI18N
+        LTotalNota.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelisi4.add(LTotalNota);
+        LTotalNota.setBounds(890, 10, 90, 23);
 
         jPanel1.add(panelisi4, java.awt.BorderLayout.CENTER);
 
@@ -1712,6 +1727,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan4;
     private widget.Label LTotal;
+    private widget.Label LTotalNota;
     private widget.editorpane LoadHTML1;
     private widget.TextBox NoNota;
     private widget.ScrollPane Scroll;
@@ -1742,6 +1758,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     private widget.Label label16;
     private widget.Label label17;
     private widget.Label label18;
+    private widget.Label label19;
     private widget.Label label24;
     private widget.Label label9;
     private widget.TextBox nmbar;
@@ -1794,6 +1811,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         Valid.tabelKosong(tabMode);
         try{
             ttljual=0;
+            int totalnota=0;
             ps=koneksi.prepareStatement("select penjualan.nota_jual, penjualan.tgl_jual, "+
                     "penjualan.nip,petugas.nama,penjualan.no_rkm_medis,penjualan.nm_pasien, "+
                     "penjualan.keterangan, penjualan.jns_jual, penjualan.ongkir,bangsal.nm_bangsal,penjualan.status,penjualan.ppn,penjualan.nama_bayar "+
@@ -1815,7 +1833,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 ttltambahan=0;
                 ttltuslah=0;
                 ttldisc=0;
-                while(rs.next()){                    
+                while(rs.next()){
+                    totalnota++;
                     tabMode.addRow(new Object[]{
                         rs.getString(1),rs.getString(2),rs.getString(3)+", "+rs.getString(4),
                         rs.getString(5)+", "+rs.getString(6),rs.getString(7),rs.getString(8),
@@ -1895,6 +1914,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 }
             }            
             LTotal.setText(df2.format(ttljual+ttlppn+ttlongkir));
+            LTotalNota.setText(df2.format(totalnota));
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }        
@@ -1925,6 +1945,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         
         try{
             ttljual=0;
+            int totalnota=0;
             totaljual="";
             StringBuilder htmlContent = new StringBuilder();
             htmlContent.append(
@@ -1968,7 +1989,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 ttltambahan=0;
                 ttltuslah=0;
                 ttldisc=0;
-                while(rs.next()){ 
+                while(rs.next()){
+                    totalnota++;
                     ttlongkir=ttlongkir+rs.getDouble("ongkir");
                     ttlppn=ttlppn+rs.getDouble("ppn");
                     htmlContent.append(
@@ -2188,6 +2210,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 }
             }
             LTotal.setText(df2.format(ttljual+ttlongkir+ttlppn));
+            LTotalNota.setText(df2.format(totalnota));
             if(ttljual>0){
                 totaljual=
                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
