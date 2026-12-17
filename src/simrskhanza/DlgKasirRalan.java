@@ -6431,7 +6431,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         Scroll1.setName("Scroll1"); // NOI18N
         Scroll1.setOpaque(true);
 
-        tbKasirRalan.setToolTipText("Klik 2X Kode Dokter= Jendela Tindakan, Dokter Dituju=Jendela Obat, Nomer RM=Jendela Billing, Pasien=Jendela Total Obat, Poliklinik=SEP BPJS, Penanggung Jawab=Masukan tindakan otomatis");
+        tbKasirRalan.setToolTipText("Klik 2X Kode Dokter= Jendela Tindakan, Dokter Dituju=Jendela Obat, Nomer RM=Jendela Billing, Pasien=Jendela Total Obat, Poliklinik=SEP BPJS, Penanggung Jawab=Masukan tindakan otomatis, Jenis Bayar=Rencana Kontrol BPJS");
         tbKasirRalan.setComponentPopupMenu(jPopupMenu1);
         tbKasirRalan.setName("tbKasirRalan"); // NOI18N
         tbKasirRalan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -7470,6 +7470,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                     if(akses.getbpjs_sep()==true){
                         MnSEPActionPerformed(null);
                     }
+                }else if(i==9){
+                    if(akses.getbpjs_surat_kontrol()==true){
+                        ppSuratKontrolBtnPrintActionPerformed(null);
+                    }
                 }
             }
         }
@@ -7503,6 +7507,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 }else if(i==4){
                     if(akses.getbpjs_sep()==true){
                         MnSEPActionPerformed(null);
+                    }
+                }else if(i==9){
+                    if(akses.getbpjs_surat_kontrol()==true){
+                        ppSuratKontrolBtnPrintActionPerformed(null);
                     }
                 }
             }else if(evt.getKeyCode()==KeyEvent.VK_SHIFT){

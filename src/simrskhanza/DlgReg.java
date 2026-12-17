@@ -8008,6 +8008,10 @@ public final class DlgReg extends javax.swing.JDialog {
                     if(akses.getbpjs_sep()==true){
                         MnSEPActionPerformed(null);
                     }
+                }else if(i==12){
+                    if(akses.getbpjs_surat_kontrol()==true){
+                        ppSuratKontrolBtnPrintActionPerformed(null);
+                    }
                 }
             }
             
@@ -8050,6 +8054,10 @@ public final class DlgReg extends javax.swing.JDialog {
                 }else if(i==11){
                     if(akses.getbpjs_sep()==true){
                         MnSEPActionPerformed(null);
+                    }
+                }else if(i==12){
+                    if(akses.getbpjs_surat_kontrol()==true){
+                        ppSuratKontrolBtnPrintActionPerformed(null);
                     }
                 }
             }else if(evt.getKeyCode()==KeyEvent.VK_A){                
