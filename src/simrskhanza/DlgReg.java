@@ -8004,6 +8004,8 @@ public final class DlgReg extends javax.swing.JDialog {
                     }                    
                 }else if(i==6){
                     MnCetakRegisterActionPerformed(null);
+                }else if(i==8){
+                    MnBarcodeRM9ActionPerformed(null);
                 }else if(i==11){
                     if(akses.getbpjs_sep()==true){
                         MnSEPActionPerformed(null);
@@ -8051,6 +8053,8 @@ public final class DlgReg extends javax.swing.JDialog {
                     MnCetakRegisterActionPerformed(null);
                 }else if(i==7){
                     MnBuktiPelayananRalanActionPerformed(null);
+                }else if(i==8){
+                    MnBarcodeRM9ActionPerformed(null);
                 }else if(i==11){
                     if(akses.getbpjs_sep()==true){
                         MnSEPActionPerformed(null);
