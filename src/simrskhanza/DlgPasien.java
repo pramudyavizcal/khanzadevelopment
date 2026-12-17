@@ -10147,4 +10147,63 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             } 
         }
     }
+
+    public void setNoRm(String norm) {
+        emptTeks();
+        TCari.setText(norm);
+        Carialamat.setText("");
+        Valid.tabelKosong(tabMode);
+        if (norm != null && !norm.trim().equals("")) {
+            try {
+                ps = koneksi.prepareStatement("select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "
+                        + "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, pasien.alamat,kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,propinsi.nm_prop,"
+                        + "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"
+                        + "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"
+                        + "pasien.alamatpj,pasien.kelurahanpj,pasien.kecamatanpj,pasien.kabupatenpj,pasien.propinsipj,"
+                        + "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"
+                        + "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik,pasien.kd_pj from pasien "
+                        + "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "
+                        + "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "
+                        + "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "
+                        + "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "
+                        + "inner join penjab on pasien.kd_pj=penjab.kd_pj where pasien.no_rkm_medis=?");
+                try {
+                    ps.setString(1, norm.trim());
+                    rs = ps.executeQuery();
+                    if (rs.next()) {
+                        tabMode.addRow(new Object[]{
+                            false, rs.getString("no_rkm_medis"), rs.getString("nm_pasien"), rs.getString("no_ktp"), rs.getString("jk"), rs.getString("tmp_lahir"), rs.getDate("tgl_lahir"), rs.getString("nm_ibu"),
+                            rs.getString("alamat") + ", " + rs.getString("nm_kel") + ", " + rs.getString("nm_kec") + ", " + rs.getString("nm_kab") + ", " + rs.getString("nm_prop"), rs.getString("gol_darah"), rs.getString("pekerjaan"),
+                            rs.getString("stts_nikah"), rs.getString("agama"), rs.getString("tgl_daftar"), rs.getString("no_tlp"), rs.getString("umur"), rs.getString("pnd"), rs.getString("keluarga"),
+                            rs.getString("namakeluarga"), rs.getString("png_jawab"), rs.getString("no_peserta"), "Klik Kanan, Tampilkan Banyak Daftar", rs.getString("pekerjaanpj"),
+                            rs.getString("alamatpj") + ", " + rs.getString("kelurahanpj") + ", " + rs.getString("kecamatanpj") + ", " + rs.getString("kabupatenpj") + ", " + rs.getString("propinsipj"),
+                            rs.getString("suku_bangsa"), rs.getString("nama_suku_bangsa"), rs.getString("bahasa_pasien"), rs.getString("nama_bahasa"),
+                            rs.getString("kode_perusahaan"), rs.getString("nama_perusahaan"), rs.getString("nip"), rs.getString("email"), rs.getString("cacat_fisik"),
+                            rs.getString("nama_cacat"), rs.getString("kd_pj"), rs.getString("alamat"), rs.getString("nm_kel"), rs.getString("nm_kec"),
+                            rs.getString("nm_kab"), rs.getString("nm_prop"), rs.getString("alamatpj"), rs.getString("kelurahanpj"),
+                            rs.getString("kecamatanpj"), rs.getString("kabupatenpj"), rs.getString("propinsipj")
+                        });
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : " + e);
+                } finally {
+                    if (rs != null) {
+                        rs.close();
+                    }
+                    if (ps != null) {
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : " + e);
+            }
+        }
+        LCount.setText("" + tabMode.getRowCount());
+        if (tabMode.getRowCount() > 0) {
+            tbPasien.setRowSelectionInterval(0, 0);
+            getData();
+            DTPLahirItemStateChanged(null);
+        }
+        TabRawat.setSelectedIndex(0);
+    }
 }

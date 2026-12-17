@@ -8004,6 +8004,15 @@ public final class DlgReg extends javax.swing.JDialog {
                     }                    
                 }else if(i==6){
                     MnCetakRegisterActionPerformed(null);
+                }else if(i==7){
+                    if(tbPetugas.getSelectedRow()!=-1){
+                        akses.setform("DlgReg");
+                        pasien.isCek();
+                        pasien.setNoRm(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),7).toString());
+                        pasien.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        pasien.setLocationRelativeTo(internalFrame1);
+                        pasien.setVisible(true);
+                    }
                 }else if(i==8){
                     MnBarcodeRM9ActionPerformed(null);
                 }else if(i==11){
