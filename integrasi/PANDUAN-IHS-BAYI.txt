@@ -1,0 +1,113 @@
+BUAT IHS BAYI MELALUI NIK IBU
+
+Lokasi menu:
+Registrasi Awal -> pilih BARIS pasien bayi -> klik kanan -> Bridging
+-> Buat IHS Bayi melalui NIK Ibu.
+
+1. Pastikan RM yang dipilih milik bayi, bukan RM ibu.
+   Nama, tanggal lahir, jenis kelamin, dan RM diambil dari master pasien.
+   Jika salah, perbaiki master pasien terlebih dahulu dan buka ulang form.
+   Pasien yang sudah mempunyai NIK diarahkan memakai Cek ulang IHS SATUSEHAT.
+
+2. Isi NIK ibu yang benar. Nama ibu, alamat, dan telepon diisi awal dari
+   data pasien dan tetap harus diperiksa. Pilih wilayah berurutan:
+   provinsi -> kabupaten/kota -> kecamatan -> desa/kelurahan.
+   Klik pilihan wilayah lalu ketik nama atau kode untuk menyaring daftar.
+   Tekan Enter, klik Pilih, atau klik dua kali hasil yang diinginkan.
+   Kode Kemendagri dan nama kabupaten/kota untuk payload terisi otomatis.
+   Mengubah wilayah induk mengosongkan pilihan di bawahnya.
+   Lengkapi kode pos, RT, RW. Telepon dan nama kontak bersifat opsional.
+   Form ini tidak mengubah master pasien atau menyimpan relasi ibu-bayi.
+
+   Sumber pilihan adalah API Master Wilayah SATUSEHAT /masterdata/v2/
+   pada host lingkungan yang sama dengan URLFHIRSATUSEHAT. Token memakai
+   konfigurasi SATUSEHAT yang sudah ada. Akses produk Master Wilayah
+   diperlukan; kode internal wilayah Khanza tidak digunakan.
+   Daftar per wilayah disimpan di cache/satusehat-wilayah/ selama 30 hari,
+   dipisahkan menurut endpoint. Pencarian nama dilakukan lokal, sehingga
+   tidak mengirim request setiap kali petugas mengetik.
+   Klik Muat ulang dalam dropdown untuk memperbarui dari SATUSEHAT.
+   Jika jaringan gagal, data cache yang tersedia dapat digunakan dengan
+   keterangan tanggal. Jika belum ada cache, perbaiki akses/koneksi lalu
+   klik Muat ulang. Pertama kali membuka wilayah membutuhkan internet.
+   Kode pos, RT dan RW tetap diisi dari alamat yang benar; tidak ditebak
+   dari kode administratif karena respons API ini tidak menyediakannya.
+
+3. Pilih kelahiran Tunggal (multipleBirthInteger=0), atau Kembar dengan
+   urutan 1, 2, dan seterusnya. Ini urutan bayi dalam satu persalinan,
+   bukan anak keberapa dari seluruh anak ibu. Setiap bayi memakai RM sendiri.
+   Centang konfirmasi bahwa data bayi baru lahir dan ibunya sudah benar.
+
+4. Klik Periksa IHS. Aplikasi memperoleh token otomatis dari konfigurasi
+   setting/database.xml, mencari IHS ibu berdasarkan NIK, kemudian mencari
+   bayi melalui identifier https://fhir.kemkes.go.id/id/nik-ibu|NIK_IBU.
+   IHS ibu harus tersedia; menu ini tidak membuat Patient ibu.
+
+5. Hasil pencarian yang lengkap ditampilkan untuk diperiksa. Bayi dicocokkan
+   memakai NIK ibu, nama, tanggal lahir, jenis kelamin dan urutan kelahiran.
+   Urutan entry respons tidak menentukan bayi yang dipilih.
+   Hasil ambigu, halaman lanjutan, identitas tidak lengkap, atau nama
+   tersamarkan yang tidak dapat dicocokkan akan menghentikan proses.
+   Jika perlu perbaikan input, klik Ubah data, kemudian Periksa IHS lagi.
+
+6. Jika bayi ditemukan, klik Simpan IHS yang cocok (tanpa POST baru).
+   Jika belum ditemukan, klik Buat IHS Bayi. Periksa ringkasan, RM, NIK ibu,
+   urutan kelahiran, dan endpoint tujuan pada dialog konfirmasi.
+   Setelah dikonfirmasi, pencarian diperiksa kembali sebelum POST /Patient.
+   HTTP 200/201 diterima, identitas respons diperiksa, lalu root Patient.id
+   disimpan ke satu_sehat_cek_ihs untuk no_rkm_medis bayi.
+   ID yang sudah dipakai RM lain atau perubahan identitas selama proses
+   menyebabkan penyimpanan ditolak. Status IHS registrasi diperiksa ulang
+   otomatis setelah penyimpanan berhasil.
+
+HASIL PENGIRIMAN BELUM PASTI
+
+Jika koneksi putus atau respons POST tidak dapat diverifikasi, jangan
+langsung membuat Patient lagi. Klik Periksa IHS untuk mencari hasilnya.
+Jika ditemukan cocok, simpan IHS tersebut tanpa POST.
+
+Penanda lokal cache/ihs-bayi-pending/<hash>.pending dibuat sebelum POST.
+Isinya kosong; nama file berupa hash endpoint dan RM, bukan data pasien.
+Penanda bertahan setelah aplikasi ditutup untuk mencegah pengiriman ulang
+pada PC tersebut. Jangan menghapus penanda sebelum admin memastikan hasil
+di SATUSEHAT. Jika terbukti POST sebelumnya tidak tercatat, admin dapat
+memulihkan proses setelah rekonsiliasi. Tidak ada tombol hapus pengaman.
+
+Penguncian database mencegah proses bersamaan untuk RM yang sama di fitur
+ini, tetapi penanda hasil tidak pasti adalah LOKAL PER PC. Jika ada kegagalan
+yang belum diselesaikan, jangan mencoba POST dari PC petugas lain. Pencarian
+ulang tetap wajib; penanda bersama lintas PC membutuhkan penyimpanan status
+pengiriman terpusat, yang belum ditambahkan ke skema database.
+
+Jika IHS berhasil dibuat tetapi penyimpanan database gagal, pesan menampilkan
+ID untuk rekonsiliasi. Periksa cache/konflik RM, lalu ulangi pencarian dan
+penyimpanan, bukan pembuatan pasien baru.
+
+KONFIGURASI DAN BUILD
+
+Memakai URLAUTHSATUSEHAT, URLFHIRSATUSEHAT, CLIENTIDSATUSEHAT dan
+SECRETKEYSATUSEHAT dari setting/database.xml. Kredensial dan endpoint harus
+berasal dari lingkungan yang sama. Cache IHS lama belum memisahkan sandbox
+dan production: jangan memindahkan data IHS uji ke database production.
+
+Tidak ada migrasi tabel atau pergantian versi library pada perubahan ini.
+Build: ant -f .vscode/build.xml jar
+Hasil: dist/vscode/SIMRSKhanza.jar
+Paket distribusi petugas lama tidak otomatis diperbarui oleh target ini.
+
+Pengujian otomatis menggunakan data dummy, server HTTP loopback tiruan,
+dan temporary table database. Pengujian tidak melakukan POST ke SATUSEHAT.
+Uji penerimaan sandbox diperlukan dengan data uji resmi sebelum production.
+
+Kode utama:
+- src/fungsi/RegistrasiIhsController.java (menu dan refresh status)
+- src/fungsi/BayiIhsDialog.java (form dan konfirmasi)
+- src/bridging/BayiIhsService.java (payload, pencocokan bayi, alur kirim/simpan)
+- src/bridging/RegistrasiIhsService.java (token, transport HTTP, cache IHS)
+- src/bridging/WilayahIhsService.java (master wilayah dan cache lokal)
+- src/fungsi/PilihWilayahIhs.java (dropdown pencarian nama wilayah)
+
+Acuan:
+https://satusehat.kemkes.go.id/platform/docs/id/master-data/master-patient-index/pasien-bayi/
+Status perkawinan bayi memakai S / Never Married sesuai panduan tersebut.
+https://satusehat.kemkes.go.id/platform/docs/id/master-data/master-wilayah/rest-api-wilayah/apis/api-wilayah-v2/

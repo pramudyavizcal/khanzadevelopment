@@ -289,6 +289,7 @@ import surat.SuratSerahTerimaBarangAnggotaTubuh;
  * @author dosen
  */
 public final class DlgReg extends javax.swing.JDialog {
+    private fungsi.RegistrasiIhsController registrasiIhs;
     private final DefaultTableModel tabMode,tabMode2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -473,7 +474,8 @@ public final class DlgReg extends javax.swing.JDialog {
                 column.setMaxWidth(0);
             }
         }
-        tbPetugas.setDefaultRenderer(Object.class, new WarnaTableReg());
+        registrasiIhs = new fungsi.RegistrasiIhsController(tbPetugas, MnBridging.getPopupMenu());
+        tbPetugas.setDefaultRenderer(Object.class, new WarnaTableReg(registrasiIhs));
 
         tabMode2=new DefaultTableModel(null,new Object[]{
             "P","No.Rawat","Tanggal","Jam","Kode Dokter","Dokter Rujukan","Nomer RM",
@@ -16996,6 +16998,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                 protected void done() {
                     LCount.setText(""+i);
                     ceksukses = false;
+                    registrasiIhs.refresh();
                 }
             }.execute(); 
         }
