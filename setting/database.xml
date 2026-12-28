@@ -13,7 +13,7 @@
     <entry key="PASHYBRIDWEB">Y/mtSt8W9GPioVSj6XtZEg==</entry>
     <entry key="HYBRIDWEB">webapps</entry>
     <entry key="PORTWEB">80</entry>
-    <entry key="AKTIFKANWARNARALAN">no</entry>
+    <entry key="AKTIFKANWARNARALAN">yes</entry>
     <entry key="ANTRIAN">player</entry>
     <entry key="LOKETANTRIAN">1</entry>
     <entry key="ALARMAPOTEK">yes</entry>
@@ -94,12 +94,12 @@
     <entry key="URLAPICORONA">http://sirs.kemkes.go.id/fo/index.php</entry>
     <entry key="IDCORONA">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="PASSCORONA">l4nh5eVYrLAER/I2A4b3Tw==</entry>
-    <entry key="CLIENTIDSATUSEHAT">84gc+gN5BhcCxLoJxHODBleZUdYHZiR2pYAb9T/w6hhyuWrFJFvPM7UvdNVtl7Sestw5ZVpC9SI/UUmSqSmYsA==</entry>
-    <entry key="SECRETKEYSATUSEHAT">ukhrihQzC2cCqQ+DQy7T+wkKxe2YFfvnv1vQr/eAycsbJOiU0j6eeo7CFJE6D/WlEcwqwFE15TGfO5qcMTm+wclfWqpiscCeYZA9pZ/+44o=</entry>
-    <entry key="URLAUTHSATUSEHAT">https://api-satusehat-dev.dto.kemkes.go.id/oauth2/v1</entry> 
-    <entry key="URLFHIRSATUSEHAT">https://api-satusehat-dev.dto.kemkes.go.id/fhir-r4/v1</entry>
+    <entry key="CLIENTIDSATUSEHAT">56+DYvA8/CtM94wnh0iy2uJGUyOSn+i2jW/0q13NFJPokqK3TXrjl+olFSTYXlMw0qWPHbQzF8uzkOGNGj0n7A==</entry>
+    <entry key="SECRETKEYSATUSEHAT">ZY8hl4YqVFQCNirx4H0m1enwCY8CCWX85sY5tnijw1jKnaD7iYWEmZVPxpnF/KvnsnG3n7ssl9e/myyvAkDe95qAu4xomSBcaCV9ZBT7qXY=</entry>
+    <entry key="URLAUTHSATUSEHAT">https://api-satusehat-stg.dto.kemkes.go.id/oauth2/v1</entry> 
+    <entry key="URLFHIRSATUSEHAT">https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1</entry>
     <entry key="URLRMESATUSEHAT">https://api-satusehat.kemkes.go.id/ssrme/v2/ntl</entry>
-    <entry key="IDSATUSEHAT">Z64Bi97zYtxq3TuJDUb/ng==</entry>
+    <entry key="IDSATUSEHAT">jdAQv2QiwsdyVRohcoSHSa7UHJ6vSkVwK1jWU8Tl05Wd9d6D8lhKiOr/6Qdq30N2</entry>
     <entry key="KELURAHANSATUSEHAT">3313160009</entry>
     <entry key="KECAMATANSATUSEHAT">3313160</entry>
     <entry key="KABUPATENSATUSEHAT">3313</entry>

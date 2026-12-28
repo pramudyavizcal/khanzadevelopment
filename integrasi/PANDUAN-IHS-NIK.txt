@@ -1,0 +1,89 @@
+BUAT IHS DENGAN NIK
+
+Menu: Registrasi Awal -> pilih baris pasien -> klik kanan -> Bridging
+-> Buat IHS dengan NIK.
+
+1. RM, NIK, nama, tanggal lahir dan jenis kelamin diambil dari master pasien
+   dan tidak dapat diubah di form pengiriman. Perbaiki master pasien lalu
+   buka ulang form jika identitas salah. Tidak memakai data contoh tetap.
+
+2. Klik Periksa IHS. Ini hanya GET Patient berdasarkan identifier NIK.
+   Token diperoleh/diperbarui otomatis dengan konfigurasi SATUSEHAT yang
+   sudah ada. Jika ada hasil, gunakan Patient.id dari hasil pertama sesuai
+   urutan respons, dengan validasi resource dan NIK. Tidak ada POST baru.
+
+3. Jika belum ditemukan, lengkapi alamat sesuai KTP, pilihan wilayah yang
+   dapat dicari berdasarkan nama, kode pos, RT/RW, status perkawinan,
+   status kematian dan urutan kelahiran (0 tunggal, 1/2/... kelahiran kembar).
+   Nama kontak dan nomor telepon kontak opsional. Telepon pasien tidak
+   otomatis dianggap sebagai telepon kontak. Data janda/duda harus dipilih
+   cerai hidup atau cerai mati; aplikasi tidak menebaknya.
+
+4. Centang bahwa data sudah diperiksa. Klik Buat IHS dengan NIK dan
+   periksa ringkasan serta endpoint tujuan sebelum mengonfirmasi.
+   Aplikasi memeriksa ulang identitas lokal dan pencarian IHS tepat sebelum
+   POST /Patient. HTTP 200/201 diterima. Root Patient.id yang digunakan,
+   bukan fullUrl, identifier NIK, atau identifier ihs-number.
+
+5. Hasil API ditampilkan berdampingan dengan identitas master pasien.
+   Setelah proses Buat IHS berhasil, ID otomatis disimpan jika nama,
+   tanggal lahir dan jenis kelamin sesuai master pasien. Hasil yang berbeda atau
+   tidak lengkap diberi pesan peninjauan dan konfirmasi terpisah dengan
+   pilihan awal Batal. Pastikan identitas sebelum menyetujui pengaitan.
+   NIK yang tidak cocok, ID kosong/tidak valid, atau Patient tidak aktif
+   ditolak dan tidak dapat dipaksakan lewat form.
+
+6. ID disimpan ke satu_sehat_cek_ihs untuk RM terpilih, otomatis untuk hasil
+   pembuatan yang sesuai atau setelah konfirmasi untuk hasil peninjauan.
+   Identitas master diperiksa ulang di dalam transaksi, dan ID yang sudah
+   dipakai RM lain ditolak. Tidak mengubah nama/gender/data master pasien
+   mengikuti respons API. Status warna di registrasi diperiksa ulang
+   setelah penyimpanan berhasil.
+   Jika penyimpanan gagal, ID respons dipertahankan dalam form. Klik
+   Coba Simpan IHS Lagi untuk mengulang penyimpanan database tanpa POST.
+   Jika form sudah ditutup, buka kembali dan gunakan Periksa IHS untuk
+   menemukan ID yang sudah dibuat, lalu simpan hasilnya ke RM.
+
+PENCEGAHAN PENGIRIMAN ULANG
+
+Tidak ada retry POST otomatis. Penanda kosong dengan nama hash endpoint
+dan NIK disimpan di cache/ihs-nik-pending/ sebelum pengiriman. Timeout atau
+respons tidak pasti harus ditindaklanjuti dengan Periksa IHS. Jika sudah
+ada hasil, simpan ID itu, jangan membuat Patient lagi. Jika belum ada hasil
+tetapi masih ada penanda, admin harus merekonsiliasi hasil SATUSEHAT dahulu.
+
+Saat menu dibuka, pemeriksaan otomatis untuk RM tersebut ditunda agar
+hasil yang belum ditinjau tidak disimpan diam-diam. Penanda lokal
+cache/ihs-manual-review/ bertahan setelah restart. Selesaikan peninjauan
+dengan membuka menu ini lagi dan menyimpan IHS yang telah diverifikasi.
+Menu Cek ulang IHS telah dihapus. Untuk memeriksa secara manual, gunakan
+tombol Periksa IHS di dalam menu Buat IHS dengan NIK.
+
+Kedua penanda bersifat LOKAL PER PC dan tidak berisi payload/token/identitas
+dalam isi file. Jangan melanjutkan pengiriman yang belum pasti dari PC
+lain. Lock database mencegah POST bersamaan melalui fitur ini untuk NIK
+yang sama, tetapi tidak menggantikan rekonsiliasi hasil tidak pasti lintas PC.
+
+KONFIGURASI, BUILD, DAN PENGUJIAN
+
+Memakai endpoint dan kredensial di setting/database.xml tanpa menggantinya.
+Pastikan konfigurasi sandbox/production serta database cache IHS sesuai.
+Tidak ada perubahan skema database atau versi library.
+
+Build: ant -f .vscode/build.xml jar
+Hasil: dist/vscode/SIMRSKhanza.jar
+Target ini tidak memperbarui paket distribusi petugas lama secara otomatis.
+
+Uji otomatis memakai data dummy, HTTP loopback tiruan untuk transport,
+dan temporary table untuk validasi penyimpanan. Tidak melakukan POST data
+pasien ke SATUSEHAT. Lakukan uji penerimaan sandbox sebelum production.
+
+Kode:
+- src/fungsi/RegistrasiIhsController.java (menu dan penundaan pemeriksaan)
+- src/fungsi/NikIhsDialog.java (form, perbandingan identitas, konfirmasi)
+- src/bridging/NikIhsService.java (payload, pencarian, POST, simpan)
+- src/bridging/RegistrasiIhsService.java (token, transport, transaksi cache)
+- src/fungsi/PilihWilayahIhs.java dan src/bridging/WilayahIhsService.java
+  (pilihan wilayah yang sudah digunakan form bayi)
+
+Acuan: https://satusehat.kemkes.go.id/platform/docs/id/api-catalogue/onboardings/apis/patient/

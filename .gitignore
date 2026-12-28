@@ -4,3 +4,7 @@
 *.pdf
 /build/
 /dist/
+/cache/ihs-bayi-pending/
+/cache/ihs-nik-pending/
+/cache/ihs-manual-review/
+/cache/satusehat-wilayah/
